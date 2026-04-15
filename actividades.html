@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Mis Actividades</title>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="style.css">
+        <nav class="nav">
+            <dl class="head-link">
+                <dt><a href="index.html">Inicio</a></dt>
+                <dt><a href="login.html">Login</a></dt>
+                <dt><a href="register.html">Register</a></dt>
+                <dt><a href="actividades.html">Mis Actividades</a></dt>
+                <dt><a href="grafica.html">Ver Gráfico</a></dt>
+                <dt><a href="integrantes.html">Integrantes</a></dt>
+            </dl>
+        </nav>
+
+    </head>
+    <body>
+        <h1>Mis Actividades</h1>
+        
+        <div class="container">
+            <div id="lista-actividades"></div>
+            <div class="contador">Total: <span id="total-actividades">0</span> actividades</div>
+        </div>
+        <h2>Agregar Actividad</h2>
+        <div class="container">
+            <form id="form-actividad">
+                <div class="grupo-input">
+                    <label for="nombre-actividad">Nombre de la actividad</label>
+                    <input id="nombre-actividad" name="nombre-actividad" type="text" required>
+                    <span class="error" id="error-nombre-actividad">Debe ingresar un nombre (mínimo 3 caracteres).</span>
+                </div>
+                <div class="grupo-input">
+                    <label for="tipo-actividad">Tipo de actividad</label>
+                    <select id="tipo-actividad" name="tipo-actividad" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option value="deportiva">Deportiva</option>
+                        <option value="artistica">Artística</option>
+                        <option value="tecnologica">Tecnológica</option>
+                        <option value="social">Social</option>
+                        <option value="recreativa">Recreativa</option>
+                    </select>
+                    <span class="error" id="error-tipo-actividad">Debe seleccionar un tipo.</span>
+                </div>
+                <div class="grupo-input">
+                    <label for="dias"> Dias de la actividad</label>
+                    <div id="dias" class="checkbox-group">
+                        <label><input type="checkbox" name="dias" value="Lunes"> Lunes</label>
+                        <label><input type="checkbox" name="dias" value="Martes"> Martes</label>
+                        <label><input type="checkbox" name="dias" value="Miércoles"> Miércoles</label>
+                        <label><input type="checkbox" name="dias" value="Jueves"> Jueves</label>
+                        <label><input type="checkbox" name="dias" value="Viernes"> Viernes</label>
+                        <label><input type="checkbox" name="dias" value="Sábado"> Sábado</label>
+                        <label><input type="checkbox" name="dias" value="Domingo"> Domingo</label>
+                    </div>
+
+                    <span class="error" id="error-dias-actividad">Debe seleccionar al menos un día.</span>
+                </div>
+                <div class="grupo-input">
+                    <label for="hora-inicio">Hora de inicio</label>
+                    <input id="hora-inicio" name="hora-inicio" type="time" required>
+                </div>
+                <div class="grupo-input">
+                    <label for="hora-fin">Hora de fin</label>
+                    <input id="hora-fin" name="hora-fin" type="time" required>
+                </div>
+                <span class="error" id="error-horario">La horario no es válido.</span>
+                <div>   
+                    <label for="archivo">Archivo</label>
+                    <input id="archivo" name="archivo" type="file" accept="image/*,video/*">
+                    <span class="error" id="error-archivo-actividad">El archivo debe ser una imagen o un video.</span>
+                </div>
+                <div class="grupo-input">
+                    <label for="url">URL</label>
+                    <input id="url" name="url" type="url">
+                    <span class="error" id="error-url-actividad">La URL no es válida.</span>
+                </div>
+                <button type="button" id="enviar" onclick="agregarActividad()">Agregar actividad</button>
+            </form>
+        </div>
+        <script src="validador.js"></script>
+    </body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Integrantes</title>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="style.css">
+        <nav class="nav">
+            <dl class="head-link">
+                <dt><a href="index.html">Inicio</a></dt>
+                <dt><a href="login.html">Login</a></dt>
+                <dt><a href="register.html">Register</a></dt>
+                <dt><a href="actividades.html">Mis Actividades</a></dt>
+                <dt><a href="grafica.html">Ver Gráfico</a></dt>
+                <dt><a href="integrantes.html">Integrantes</a></dt>
+            </dl>
+        </nav>
+    </head>
+    <body>
+        <h1>Integrantes</h1>
+        <div class="container">
+
+            <form id="filtro-integrantes">
+                <div class="grupo-input">
+                    <label for="filtro">Filtrar por tipo:</label>
+                    <select id="filtro" name="filtro">
+                        <option value="">Todos</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="profesor">Profesor</option>
+                        <option value="funcionario">Funcionario</option>
+                    </select>
+                </div>
+                <div class="ordenar">
+                    <label for="orden">Ordenar por:</label>
+                    <select id="orden" name="orden">
+                        <option value="">Sin orden</option>
+                        <option value="nombre-asc">Nombre (A-Z)</option>
+                        <option value="nombre-desc">Nombre (Z-A)</option>
+                        <option value="contacto">Contacto</option>
+                        <option value="rut">Rut</option>
+                    </select>
+                </div>
+                <button type="button" id="aplicar-filtro" onclick="filtrarIntegrantes()">
+                    Aplicar Filtro
+                </button>
+            </form>
+            <div id="lista-integrantes"></div>
+            <button type="button" id="prev" onclick="cambiarPagina(-1)">
+                prev
+            </button>
+            <span id="pagina-actual"> </span>
+            <button type="button" id="next" onclick="cambiarPagina(1)">
+                next
+            </button>
+        </div>
+
+        <script src="validador.js"></script>
+    </body>
+</html>
