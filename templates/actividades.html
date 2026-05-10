@@ -1,31 +1,26 @@
 <!doctype html>
+{% extends "base.html" %}
+
+{% block content %}
 <html>
     <head>
         <title>Mis Actividades</title>
-        <meta charset="utf-8">
-        <link rel="stylesheet" href="style.css">
-        <nav class="nav">
-            <dl class="head-link">
-                <dt><a href="index.html">Inicio</a></dt>
-                <dt><a href="login.html">Login</a></dt>
-                <dt><a href="register.html">Register</a></dt>
-                <dt><a href="actividades.html">Mis Actividades</a></dt>
-                <dt><a href="grafica.html">Ver Gráfico</a></dt>
-                <dt><a href="integrantes.html">Integrantes</a></dt>
-            </dl>
-        </nav>
+        
+        <div data-actividades='{{ actividades|tojson }}' id="data-actividades"></div>
 
     </head>
+    
     <body>
         <h1>Mis Actividades</h1>
         
         <div class="container">
-            <div id="lista-actividades"></div>
             <div class="contador">Total: <span id="total-actividades">0</span> actividades</div>
+            <div>Tipo | Nombre | Días | Hora inicio | Duración (min)</div>
+            <div id="lista-actividades"></div>
         </div>
         <h2>Agregar Actividad</h2>
         <div class="container">
-            <form id="form-actividad">
+            <form id="form-actividad" method="post" action="/actividades" enctype="multipart/form-data">
                 <div class="grupo-input">
                     <label for="nombre-actividad">Nombre de la actividad</label>
                     <input id="nombre-actividad" name="nombre-actividad" type="text" required>
@@ -35,13 +30,19 @@
                     <label for="tipo-actividad">Tipo de actividad</label>
                     <select id="tipo-actividad" name="tipo-actividad" required>
                         <option value="">Seleccione un tipo</option>
-                        <option value="deportiva">Deportiva</option>
-                        <option value="artistica">Artística</option>
-                        <option value="tecnologica">Tecnológica</option>
+                        <option value="deporte">Deporte</option>
+                        <option value="arte">Arte</option>
+                        <option value="tecnología">Tecnología</option>
                         <option value="social">Social</option>
-                        <option value="recreativa">Recreativa</option>
+                        <option value="recreación">Recreación</option>
+                        <option value="otra">Otra</option>
                     </select>
                     <span class="error" id="error-tipo-actividad">Debe seleccionar un tipo.</span>
+                </div>
+                <div class="grupo-input">
+                    <label for="descripcion-actividad">Descripción</label>
+                    <textarea id="descripcion-actividad" name="descripcion-actividad" rows="4"></textarea>
+                    <span class="error" id="error-descripcion-actividad">Debe ingresar una descripción (opcional).</span>
                 </div>
                 <div class="grupo-input">
                     <label for="dias"> Dias de la actividad</label>
@@ -76,9 +77,10 @@
                     <input id="url" name="url" type="url">
                     <span class="error" id="error-url-actividad">La URL no es válida.</span>
                 </div>
-                <button type="button" id="enviar" onclick="agregarActividad()">Agregar actividad</button>
+                <button type="submit" id="enviar" >Agregar actividad</button>
             </form>
         </div>
-        <script src="validador.js"></script>
+        
     </body>
 </html>
+{% endblock %}

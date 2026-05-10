@@ -1,0 +1,22 @@
+<!doctype html>
+{% extends "base.html" %}
+
+{% block content %}
+<html>
+    <head>
+        <title>Gráfico de Actividades</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <div total-usuarios="{{ total_usuarios }}" total-alumnos="{{ total_alumnos }}" total-profesores="{{ total_profesores }}" total-funcionarios="{{ total_funcionarios }}" id="data-usuarios"></div>
+        <div data-actividades='{{ actividades|tojson }}' id="data-actividades"></div>
+    </head>
+    <body>
+        <h1>Gráfico de Actividades</h1>
+        <div>Usuarios totales: <span id="total-usuarios"></span> Alumnos:  <span id="total-alumnos"></span> Profesores: <span id="total-profesores"></span> Funcionarios: <span id="total-funcionarios"></span></div>
+        <div class="container">
+            <canvas id="grafico-actividades"></canvas>
+        </div>
+        
+    </body>
+
+</html>
+{% endblock %}

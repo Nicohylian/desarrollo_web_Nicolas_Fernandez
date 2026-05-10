@@ -3,13 +3,16 @@
     <head>
         <title>Login</title>
         <meta charset="utf-8">
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <div data-usuario="{{user}}" id="data-usuario"></div>
     </head>
+    {% block content %}
     <body>
         <h1>Login</h1>
+        <div>{{error}}</div>
         <div class="formulario">
         <span class="error" id="error-login">Usuario o contraseña incorrectos.</span>
-            <form action="">
+            <form action="{{ url_for('login') }}" method="post">
                 <div id="usuario-input" class="grupo-input">
                     <label for="usuarioLogin">Usuario</label>
                     <input id="usuarioLogin" name="usuario" type="text" required>
@@ -19,12 +22,13 @@
                     <input id="contrasenna" name="contrasenna" type="password" required>
                 </div>
                 <div class="botones">
-                    <button type="button" id="envio" onclick="validarLogin()">
+                    <button type="submit" id="envio" onclick="validarLogin()">
                         Login
                     </button>
                 </div>
             </form>
         </div>
-        <script src="validador.js"></script>
+        <script type="module" src="{{ url_for('static', filename='js/validador.js') }}"></script>
     </body>
+    {% endblock %}
 </html>

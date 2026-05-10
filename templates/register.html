@@ -3,12 +3,14 @@
     <head>
         <title>Registro</title>
         <meta charset="utf-8">
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     </head>
+    {% block content %}
     <body>
         <h1>Registro</h1>
         <div class="formulario">
-            <form action="">
+            <div>{{error}}</div>
+            <form action="{{ url_for('register') }}" method="post">
                 <div id="nombre" class="grupo-input">
                     <label for="nombre">Nombre</label>
                     <input id="nombre" name="nombre" type="text" minlength="4" required>
@@ -54,13 +56,21 @@
                     <input id="contacto" name="contacto" type="text" required>
                     <span class="error" id="error-contacto">El contacto no es válido.</span>
                 </div>
+                <div id="comuna" class="grupo-input">
+                    <label for="comuna">Comuna</label>
+                    <select id="comuna-select" name="comuna" required>
+                        <option value="seleccione">Seleccione una comuna</option>
+                    </select>
+                    <span class="error" id="error-comuna">Debe seleccionar una comuna válida.</span>
+                </div>
                 <div class="botones">
-                    <button type="button" id="envio" onclick="validarForm()">
+                    <button type="submit" id="envio" onclick="return validarForm()">
                         Registrarse
                     </button>
                 </div>
             </form>
         </div>
-        <script src="validador.js"></script>
+        <script type="module" src="{{ url_for('static', filename='js/validador.js') }}"></script>
     </body>
+    {% endblock %}
 </html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html>  
+    <head>
+        <title>Actividades dcc</title>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+        <div data-usuario="{{user}}" id="data-usuario">{{user}} <a id="logout-btn" href="{{ url_for('logout') }}">Logout</a></div>
+    </head>
+    <body>
+        <h1>Actividades DCC</h1>
+        <div class="container">
+        <p>Bienvenido a la pagina de actividades DCC, aqui podras encontrar las actividades que se han creado, ademas de crear tus propias actividades y ver las actividades que has creado.</p>
+        <nav>
+            <div class="link"><a href="{{ url_for('login') }}">login</a></div>
+            <div class="link"><a href="{{ url_for('register') }}">register</a></div>
+            <div class="link"><a href="{{ url_for('actividades') }}">mis actividades</a></div>
+            <div class="link"><a href="{{ url_for('grafica') }}">ver grafico</a></div>
+            <div class="link"><a href="{{ url_for('integrantes') }}">integrantes</a></div>
+        </nav>
+        </div>
+    </body>
+</html>
