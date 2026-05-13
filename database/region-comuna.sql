@@ -376,3 +376,32 @@ VALUES
 ('Francisca León', 'francisca.leon', 'Fran12345', 'francisca@example.com', '+56988888888', '19999111-9', NOW(), 130603, 'estudiante'),
 ('Matías Silva', 'matias.silva', 'Matias123', 'matias@example.com', '+56999999999', '17777444-3', NOW(), 130604, 'funcionario'),
 ('Javiera Muñoz', 'javiera.munoz', 'Javiera12', 'javiera@example.com', '+56912345678', '21111999-7', NOW(), 130605, 'profesor');
+
+INSERT INTO actividad 
+(id, miembro_id, dia, hora_inicio, duracion, tipo, nombre, descripcion, url)
+VALUES
+(1, 1, "miércoles", "12:00", 90, "deporte", "Gimnasio", "Hacer pesas en el gimnacio", "http://example.com"),
+(2, 1, "viernes", "12:00", 90, "deporte", "Gimnasio", "Hacer pesas en el gimnacio", "http://example.com"),
+(3, 1, "martes", "12:00", 90, "social", "baile", NULL, "http://example.com"),
+(4, 1, "jueves", "12:00", 90, "social", "baile", NULL, "http://example.com"),
+(5, 2, "martes", "14:30", 90, "tecnología", "Programacion competitiva", "Dar el taller de programacion", "http://example.com"),
+(6, 2, "jueves", "14:30", 90, "tecnología", "Programacion competitiva", "Dar el taller de programacion", "http://example.com"),
+(7, 2, "sábado", "10:00", 120, "recreación", "Carpinteria", "Taller de manualidades con madera", "http://example.com"),
+(8, 4, "sábado", "20:00", 180, "social", "Cine", "ir al cine", "http://example.com"),
+(9, 4, "miércoles", "00:00", 60, "arte", "Fotografia estrellas", NULL, "http://example.com"),
+(10, 4, "viernes", "00:00", 60, "arte", "Fotografia estrellas", NULL, "http://example.com"),
+(11, 4, "sábado", "11:00", 120, "otra", "Videojuegos", NULL, "http://example.com");
+
+INSERT INTO foto (ruta_archivo, nombre_archivo, actividad_id)
+VALUES
+("43630cd88232ddc873589929cd10c24eec8e1e08b2edca36c53f3bb3955a9135.jpg", "gimnacio.jpeg", 1),
+("43630cd88232ddc873589929cd10c24eec8e1e08b2edca36c53f3bb3955a9135.jpg", "gimnacio.jpeg", 2),
+("1b2db2739ba5a53f169d155f7e8aabd901272c5c3699ba4d912a086466155348.png", "baile.png", 3),
+("1b2db2739ba5a53f169d155f7e8aabd901272c5c3699ba4d912a086466155348.png", "baile.png", 4),
+("76a128f77d34724773976098c567b199d87b60eddb00927e4d7703bc13f4c826.jpg", "programar_1.jpeg", 5),
+("76a128f77d34724773976098c567b199d87b60eddb00927e4d7703bc13f4c826.jpg", "programar_1.jpeg", 6),
+("60d6cc4dfa1d8058d52aa9d64c680e81f3a203655bdbb6c8d9a498ef6e0bf5d2.jpg", "carpinteria.jpg", 7),
+("f41ba091f692ea1177fbcaa64d8fed07535ca757171eb9a82a89bf444ce5a036.jpg", "cine.jpg", 8),
+("83bb75e2beee3404675300beedba656606d40f94a4d5dad6f911c893715e829c.jpg", "astronomia.jpg", 9),
+("83bb75e2beee3404675300beedba656606d40f94a4d5dad6f911c893715e829c.jpg", "astronomia.jpg", 10),
+("5bceb44a6f0b56fa7d09c844132cf61582a82214fcaaf97507ab8c1470a4d747.jpg", "videojuegos.jpg", 11);

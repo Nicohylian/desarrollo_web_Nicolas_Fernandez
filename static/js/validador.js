@@ -105,18 +105,17 @@ const validarLogin = () => {
 }
 
 const getActividades = () => {
-    let dataUsuario = document.getElementById("data-usuario").getAttribute("data-usuario");
     console.log(document.getElementById("data-actividades").getAttribute("data-actividades"));
     let dataActividades = JSON.parse(document.getElementById("data-actividades").getAttribute("data-actividades"));
 
     console.log(dataActividades);
 
-    if (dataUsuario && dataActividades) {
+    if (dataActividades) {
         document.getElementById("total-actividades").textContent = dataActividades.length;
         let listado = document.getElementById("lista-actividades");
         listado.innerHTML = "";
         dataActividades.forEach(act => {
-            listado.innerHTML += `<div class="actividad-item">\n<span class="tipo">${act.tipo.toUpperCase()}</span>\n<span class="nombre">${act.nombre}</span>\n<span> — ${act.dias} ${act.horaInicio} - ${act.duracion}</span>\n</div><button class="eliminar" onclick="eliminarActividad('${act.dias}', '${act.horaInicio}')">Eliminar</button>`;
+            listado.innerHTML += `<div class="actividad-item" id="actividad-${act.id}">\n<span class="tipo">${act.tipo.toUpperCase()}</span>\n<span class="nombre">${act.nombre}</span>\n<span> — ${act.dias} ${act.horaInicio} - ${act.duracion}</span><button class="eliminar" onclick="eliminarActividad('${act.dias}', '${act.horaInicio}')">Eliminar</button><button id="mostrar-${act.id}" class="mostrar" onclick="mostrarActividad('${act.dias}', '${act.horaInicio}')">Mostrar</button>\n</div>`;
         });
     } else {
         alert("No se ha iniciado sesión");
@@ -253,11 +252,14 @@ const filtrarIntegrantes = () => {
     lista = JSON.parse(lista);    
     
     
+    
+    
+    
     document.getElementById("lista-integrantes").innerHTML = "<div class='integrante-header'><span class='nombre'>Nombre Apellido </span><span class='tipo'> Funcion</span><span class='contacto'> Contacto</span><span class='email'> Email</span></div>";
     lista.map(u => {
         const contenedor = document.createElement("div");
         contenedor.classList.add("integrante-item");
-        contenedor.innerHTML = `<span class="nombre">${u.nombre} ${u.apellido} </span><span class="tipo">${u.tipo} </span><span class="contacto">${u.contacto}</span> <span class="email">${u.email}</span>`;
+        contenedor.innerHTML = `<span class="nombre">${u.nombre} ${u.apellido} </span><span class="tipo">${u.tipo} </span><span class="contacto">${u.contacto}</span> <span class="email">${u.email}</span><a href="/more_info/${u.id}" class="mas-info">Más info</a>`;
         document.getElementById("lista-integrantes").appendChild(contenedor);
     });
 }
@@ -276,13 +278,34 @@ const cambiarPagina = (incremento) => {
     
 }
 
+const mostrarActividad = (dias, horaInicio) => {
+    let dataActividades = JSON.parse(document.getElementById("data-actividades").getAttribute("data-actividades"));
+    const actividad = dataActividades.find(act => act.dias === dias && act.horaInicio === horaInicio);
+    if (actividad) {
+
+        let linea = document.getElementById(`actividad-${actividad.id}`);
+        if (linea.querySelector(".actividad-detalles")) {
+            linea.removeChild(linea.querySelector(".actividad-detalles"));
+            return;
+        }
+        linea.innerHTML += `<div class="actividad-detalles"><p><strong>Nombre:</strong> ${actividad.nombre}</p><p><strong>Tipo:</strong> ${actividad.tipo}</p><p><strong>Días:</strong> ${actividad.dias}</p><p><strong>Horario:</strong> ${actividad.horaInicio}</p><p><strong>Duración:</strong> ${actividad.duracion}</p><p><strong>URL:</strong> <a href="${actividad.url}" target="_blank">${actividad.url}</a></p><p><strong>Descripción:</strong> ${actividad.descripcion}</p><p><strong>Fotos:</strong></p><ul>` + actividad.fotos.map(foto => `<li><img src="/static/uploads/${foto.ruta_archivo}" alt="${foto.nombre_archivo}" style="max-width: 100px; max-height: 100px;" /></li>`).join('') + `</ul></div>`;
+
+    }
+}
 
 for (let error of document.getElementsByClassName("error")) {
     error.classList.remove('visible');
 }
 
-if (document.title === "Mis Actividades") {
+if (document.title === "Mis Actividades" || document.title === "Mas Info") {
     getActividades();
+    for (let actividad of document.getElementsByClassName("actividad-item")) {
+        actividad.addEventListener("click", () => {
+            const dias = actividad.querySelector(".dias").textContent;
+            const horaInicio = actividad.querySelector(".hora-inicio").textContent;
+            mostrarActividad(dias, horaInicio);
+        });
+    }
 } else if (document.title === "Gráfico de Actividades") {
     renderChart();
     const totalUsuarios = document.getElementById("data-usuarios").getAttribute("total-usuarios");
@@ -327,4 +350,5 @@ window.filtrarIntegrantes = filtrarIntegrantes;
 window.eliminarActividad = eliminarActividad;
 window.getActividades = getActividades;
 window.renderChart = renderChart;
+window.mostrarActividad = mostrarActividad;
 

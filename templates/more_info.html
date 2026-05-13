@@ -1,0 +1,22 @@
+<!doctype html>
+{% extends "base.html" %}
+
+{% block content %}
+<html>
+    <head>
+        <title>Mas Info</title>
+        
+        <div data-actividades='{{ actividades|tojson }}' id="data-actividades"></div>
+        <a href="{{ url_for('integrantes') }}">Volver</a>
+
+    </head>
+    
+    <body>
+        <h1>Actividades</h1>
+        
+        <div class="container">
+            <div class="contador">Total: <span id="total-actividades">0</span> actividades</div>
+            <div>Tipo | Nombre | Días | Hora inicio | Duración (min)</div>
+            <div id="lista-actividades"></div>
+        </div>
+{% endblock %}

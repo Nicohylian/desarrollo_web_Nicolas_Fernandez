@@ -1,11 +1,8 @@
+<!DOCTYPE html>
 <head>
     <meta charset="utf-8">
-    {% block title %}{% endblock %}
     {% block css %}{% endblock %}
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}"
-    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
     <nav class="nav">
         <dl class="head-link">
             <dt><a href="{{ url_for('index') }}">Inicio</a></dt>
@@ -13,13 +10,9 @@
             <dt><a href="{{ url_for('register') }}">Register</a></dt>
             <dt><a href="{{ url_for('actividades') }}">Mis Actividades</a></dt>
             <dt><a href="{{ url_for('grafica') }}">Ver Gráfico</a></dt>
-            <dt><a href="{{ url_for('integrantes') }}">Integrantes</a></dt>
-        </dl>
+            <dt><a href="{{ url_for('integrantes') }}">Integrantes</a></dt></dl>
         <div data-usuario="{{user}}" id="data-usuario">{{user}} <a id="logout-btn" href="{{ url_for('logout') }}">Logout</a></div>
     </nav>
     <div class="error">{{error}}</div>
     <script type="module" src="{{ url_for('static', filename='js/validador.js') }}"></script>
-    <section class="main-container">
-    {% block content %}{% endblock %} {% block javascript %}{% endblock %}
-  </section>
 </head>

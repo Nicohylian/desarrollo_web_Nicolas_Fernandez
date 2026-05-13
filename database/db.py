@@ -98,10 +98,10 @@ def get_actividades(limit):
 	actividades = list(cursor.fetchall())
 	return actividades
 
-def create_actividad(nombre, descripcion, dias, hora_inicio, duracion, tipo, miembro_id):
+def create_actividad(nombre, descripcion, dias, hora_inicio, duracion, tipo, miembro_id, url):
 	conn = get_conn()
 	cursor = conn.cursor()
-	cursor.execute(QUERY_DICT["create_actividad"], (nombre, descripcion, dias, hora_inicio, duracion, tipo, miembro_id))
+	cursor.execute(QUERY_DICT["create_actividad"], (nombre, descripcion, dias, hora_inicio, duracion, tipo, miembro_id, url))
 	conn.commit()
 	return cursor.lastrowid
 
@@ -175,3 +175,10 @@ def count_usuarios_by_tipo():
 	cursor.execute(QUERY_DICT["count_usuarios_by_tipo"])
 	result = cursor.fetchall()
 	return result if result else 0
+
+def get_fotos_by_actividad_id(actividad_id):
+	conn = get_conn()
+	cursor = conn.cursor()
+	cursor.execute(QUERY_DICT["get_fotos_by_actividad_id"], (actividad_id,))
+	fotos = list(cursor.fetchall())
+	return fotos

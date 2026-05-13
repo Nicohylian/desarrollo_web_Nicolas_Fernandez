@@ -89,6 +89,7 @@ def actividades():
         actividades = db.get_actividades_by_miembro_id(user_id)
         actividades_json = []
         for act in actividades:
+            fotos = db.get_fotos_by_actividad_id(act[0])
             actividad = {
                 'id': act[0],
                 'miembro_id': act[1],
@@ -97,7 +98,9 @@ def actividades():
                 'duracion': act[4],
                 'tipo': act[5],
                 'nombre': act[6],
-                'descripcion': act[7]
+                'descripcion': act[7],
+                'url': act[8],
+                'fotos': [{'ruta_archivo': foto[1], 'nombre_archivo': foto[2]} for foto in fotos]
             }
             actividades_json.append(actividad)
             
@@ -132,14 +135,18 @@ def actividades():
             if vieja_actividad:
                 return render_template('actividades.html', error="Ya existe una actividad en ese día y hora.")
             
-            db.create_actividad(nombre, descripcion, dia, hora_inicio, duracion, tipo, user_id)
+            db.create_actividad(nombre, descripcion, dia, hora_inicio, duracion, tipo, user_id, url)
             id, _, _, _, _, _, _, _ = db.get_actividad(dia, hora_inicio, user_id)
             for archivo in archivos:
                 _filename = hashlib.sha256(
                     secure_filename(archivo.filename) # nombre del archivo
                     .encode("utf-8") # encodear a bytes
                     ).hexdigest()
-                _extension = filetype.guess(archivo).extension
+                kind = filetype.guess(archivo.stream.read())
+
+                archivo.stream.seek(0)
+
+                _extension = kind.extension
                 img_filename = f"{_filename}.{_extension}"
 
                 # 2. save img as a file
@@ -174,7 +181,8 @@ def grafica():
             'duracion': act[4],
             'tipo': act[5],
             'nombre': act[6],
-            'descripcion': act[7]
+            'descripcion': act[7],
+            'url': act[8]
         }
         actividades_json.append(actividad)
 
@@ -228,6 +236,29 @@ def integrantes():
         integrantes_json.append(integrante_dict)
 
     return render_template('integrantes.html', user=session['user'] if 'user' in session else None, integrantes=integrantes_json, page=page, filtro=filtro, orden=order)
+
+@app.route('/more_info/<int:user_id>')
+def more_info(user_id):
+    
+    actividades = db.get_actividades_by_miembro_id(user_id)
+    actividades_json = []
+    for act in actividades:
+        fotos = db.get_fotos_by_actividad_id(act[0])
+        actividad = {
+            'id': act[0],
+            'miembro_id': act[1],
+            'dias': act[2],
+            'horaInicio': act[3],
+            'duracion': act[4],
+            'tipo': act[5],
+            'nombre': act[6],
+            'descripcion': act[7],
+            'url': act[8],
+            'fotos': [{'ruta_archivo': foto[1], 'nombre_archivo': foto[2]} for foto in fotos]
+        }
+        actividades_json.append(actividad)
+
+    return render_template('more_info.html', actividades=actividades_json, user=session['user'] if 'user' in session else None)
 
 
 if __name__ == '__main__':
