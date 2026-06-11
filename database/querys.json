@@ -1,9 +1,9 @@
 {
     "get_user_by_id": "SELECT * FROM miembro WHERE id = %s",
     "get_user_by_email": "SELECT * FROM miembro WHERE email = %s",
-    "get_user_by_username": "SELECT * FROM miembro WHERE usuario = %s",
-    "create_user": "INSERT INTO miembro (nombre, usuario, contrasena, email, telefono, rut, fecha_registro, comuna_id, tipo) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
-    "get_actividades": "SELECT * FROM actividad ORDER BY id DESC LIMIT %s;",
+    "get_user_by_rut": "SELECT * FROM miembro WHERE rut = %s",
+    "create_user": "INSERT INTO miembro (nombre, email, telefono, rut, fecha_registro, comuna_id, tipo) VALUES (%s, %s, %s, %s, %s, %s, %s)",
+    "get_actividades": "SELECT * FROM actividad ORDER BY id DESC;",
     "create_actividad": "INSERT INTO actividad (nombre, descripcion, dia, hora_inicio, duracion, tipo, miembro_id, url) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
     "get_actividad_by_id": "SELECT * FROM actividad WHERE id = %s",
     "get_actividades_by_miembro_id": "SELECT * FROM actividad WHERE miembro_id = %s",
@@ -13,5 +13,9 @@
     "create_foto": "INSERT INTO foto (ruta_archivo, nombre_archivo, actividad_id) VALUES (%s, %s, %s)",
     "delete_fotos_by_actividad_id": "DELETE FROM foto WHERE actividad_id = %s",
     "count_usuarios_by_tipo": "SELECT tipo, COUNT(*) as total FROM miembro GROUP BY tipo",
-    "get_fotos_by_actividad_id": "SELECT * FROM foto WHERE actividad_id = %s"
+    "get_fotos_by_actividad_id": "SELECT * FROM foto WHERE actividad_id = %s",
+    "get_users": "SELECT * FROM miembro",
+    "get_comunas": "SELECT * FROM comuna",
+    "get_comentarios_by_actividad_id": "SELECT * FROM comentario WHERE actividad_id = %s",
+    "create_comentario": "INSERT INTO comentario (texto, fecha, nombre, actividad_id) VALUES (%s, %s, %s, %s)"
 }

@@ -40,61 +40,57 @@ def get_user_by_email(email):
 	user = cursor.fetchone()
 	return user
 
-def get_user_by_username(username):
+def get_user_by_rut(rut):
 	conn = get_conn()
 	cursor = conn.cursor()
-	cursor.execute(QUERY_DICT["get_user_by_username"], (username,))
+	cursor.execute(QUERY_DICT["get_user_by_rut"], (rut,))
 	user = cursor.fetchone()
 	return user
 
-def create_user(name, last_name, username, password, email, cellphone, rut, datetime,comuna_id, tipo):
+def create_user(name, last_name, email, cellphone, rut, datetime,comuna_id, tipo):
 	full_name = name + " " + last_name
 	conn = get_conn()
 	cursor = conn.cursor()
-	cursor.execute(QUERY_DICT["create_user"], (full_name, username, password, email, cellphone, rut, datetime, comuna_id, tipo))
+	cursor.execute(QUERY_DICT["create_user"], (full_name,  email, cellphone, rut, datetime, comuna_id, tipo))
 	conn.commit()
 
 
-
+def get_users():
+	conn = get_conn()
+	cursor = conn.cursor()
+	cursor.execute(QUERY_DICT["get_users"])
+	users = list(cursor.fetchall())
+	return users
 
 	
 
 # -- db-related functions --
 
-def register_user(name, last_name, username, password, email, cellphone, rut, datetime, comuna_id, tipo):
+def register_user(name, last_name,  email, cellphone, rut, datetime, comuna_id, tipo):
 	# 1. check the email is not in use
 	_email_user = get_user_by_email(email)
 	if _email_user is not None:
 		return False, "El correo ya esta en uso."
-	# 2. check the username is not in use
-	_username_user = get_user_by_username(username)
-	if _username_user is not None:
-		return False, "El nombre de usuario esta en uso."
+	# 2. check the rut is not in use
+	_rut_user = get_user_by_rut(rut)
+	if _rut_user is not None:
+		return False, "El RUT ya esta en uso."
 	# 3. create user
-	create_user(name, last_name, username, password, email, cellphone, rut, datetime, comuna_id, tipo)
+	create_user(name, last_name, email, cellphone, rut, datetime, comuna_id, tipo)
 	return True, None
 
-def login_user(username, password):
-	a_user = get_user_by_username(username)
-	if a_user is None:
-		return False, "Usuario o contraseña incorrectos."
 
-	a_user_passwd = a_user[3]
-	if a_user_passwd != password:
-		return False, "Usuario o contraseña incorrectos."
-	return True, None
-
-def get_user_id_by_username(username):
+def get_user_id_by_rut(rut):
 	conn = get_conn()
 	cursor = conn.cursor()
-	cursor.execute(QUERY_DICT["get_user_by_username"], (username,))
+	cursor.execute(QUERY_DICT["get_user_by_rut"], (rut,))
 	user_id = cursor.fetchone()
 	return user_id[0] if user_id else None
 
-def get_actividades(limit):
+def get_actividades():
 	conn = get_conn()
 	cursor = conn.cursor()
-	cursor.execute(QUERY_DICT["get_actividades"], (limit,))
+	cursor.execute(QUERY_DICT["get_actividades"])
 	actividades = list(cursor.fetchall())
 	return actividades
 
@@ -103,6 +99,7 @@ def create_actividad(nombre, descripcion, dias, hora_inicio, duracion, tipo, mie
 	cursor = conn.cursor()
 	cursor.execute(QUERY_DICT["create_actividad"], (nombre, descripcion, dias, hora_inicio, duracion, tipo, miembro_id, url))
 	conn.commit()
+	print("Actividad creada con ID:", cursor.lastrowid)
 	return cursor.lastrowid
 
 
@@ -182,3 +179,24 @@ def get_fotos_by_actividad_id(actividad_id):
 	cursor.execute(QUERY_DICT["get_fotos_by_actividad_id"], (actividad_id,))
 	fotos = list(cursor.fetchall())
 	return fotos
+
+def get_comunas():
+	conn = get_conn()
+	cursor = conn.cursor()
+	cursor.execute(QUERY_DICT["get_comunas"])
+	comunas = list(cursor.fetchall())
+	return comunas
+
+def get_comentarios_by_actividad_id(actividad_id):
+	conn = get_conn()
+	cursor = conn.cursor()
+	cursor.execute(QUERY_DICT["get_comentarios_by_actividad_id"], (actividad_id,))
+	comentarios = list(cursor.fetchall())
+	return comentarios
+
+def create_comentario(texto, fecha, nombre, actividad_id):
+	conn = get_conn()
+	cursor = conn.cursor()
+	cursor.execute(QUERY_DICT["create_comentario"], (texto, fecha, nombre, actividad_id))
+	conn.commit()
+	return cursor.lastrowid

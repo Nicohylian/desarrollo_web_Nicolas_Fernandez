@@ -51,8 +51,6 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `tarea2`.`miembro` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `nombre` VARCHAR(255) NOT NULL,
-  `usuario` VARCHAR(50) NOT NULL,
-  `contrasena` VARCHAR(255) NOT NULL,
   `email` VARCHAR(80) NOT NULL,
   `telefono` VARCHAR(15) NOT NULL,
   `rut` VARCHAR(12) NOT NULL,

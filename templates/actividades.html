@@ -1,86 +1,78 @@
-<!doctype html>
 {% extends "base.html" %}
 
 {% block content %}
-<html>
-    <head>
-        <title>Mis Actividades</title>
-        
-        <div data-actividades='{{ actividades|tojson }}' id="data-actividades"></div>
 
-    </head>
+<body>
+    <title>Registro de Actividades</title>  
+    <h1>Agregar Actividad</h1>
+    <div>{{error}}</div>
+    <div class="container">
+        <form id="form-actividad" method="post" action="/actividades" enctype="multipart/form-data">
+            <div class="grupo-input">
+                <label for="rut-miembro">Rut del miembro</label>
+                <input id="rut-miembro-input" name="rut-miembro" type="text" required value="{{request.form['rut-miembro'] if request.form['rut-miembro'] else ''}}">
+                <span class="error" id="error-rut-miembro">El RUT debe tener el formato 12345678-9.</span>
+                <span class="error" id="error-miembro-no-existe">No existe un miembro con ese RUT.</span>
+            </div>
+            <div class="grupo-input">
+                <label for="nombre-actividad">Nombre de la actividad</label>
+                <input id="nombre-input" name="nombre-actividad" type="text" required value="{{request.form['nombre-actividad'] if request.form['nombre-actividad'] else ''}}">
+                <span class="error" id="error-nombre-actividad">Debe ingresar un nombre (mínimo 3 caracteres).</span>
+            </div>
+            <div class="grupo-input">
+                <label for="tipo-actividad">Tipo de actividad</label>
+                <select id="tipo-input" name="tipo-actividad" required value="{{request.form['tipo-actividad'] if request.form['tipo-actividad'] else ''}}">
+                    <option value="">Seleccione un tipo</option>
+                    <option value="deporte">Deporte</option>
+                    <option value="arte">Arte</option>
+                    <option value="tecnología">Tecnología</option>
+                    <option value="social">Social</option>
+                    <option value="recreación">Recreación</option>
+                    <option value="otra">Otra</option>
+                </select>
+                <span class="error" id="error-tipo-actividad">Debe seleccionar un tipo.</span>
+            </div>
+            <div class="grupo-input">
+                <label for="descripcion-actividad">Descripción</label>
+                <textarea id="descripcion-input" name="descripcion-actividad" rows="4">{{request.form['descripcion-actividad'] if request.form['descripcion-actividad'] else ''}}</textarea>
+                <span class="error" id="error-descripcion-actividad">Debe ingresar una descripción (opcional).</span>
+            </div>
+            <div class="grupo-input">
+                <label for="dias"> Dias de la actividad</label>
+                <div id="dias" class="checkbox-group">
+                    <label><input type="checkbox" name="dias" value="Lunes" {% if request.form['dias'] and 'Lunes' in request.form['dias'] %}checked{% endif %}> Lunes</label>
+                    <label><input type="checkbox" name="dias" value="Martes" {% if request.form['dias'] and 'Martes' in request.form['dias'] %}checked{% endif %}> Martes</label>
+                    <label><input type="checkbox" name="dias" value="Miércoles" {% if request.form['dias'] and 'Miércoles' in request.form['dias'] %}checked{% endif %}> Miércoles</label>
+                    <label><input type="checkbox" name="dias" value="Jueves" {% if request.form['dias'] and 'Jueves' in request.form['dias'] %}checked{% endif %}> Jueves</label>
+                    <label><input type="checkbox" name="dias" value="Viernes" {% if request.form['dias'] and 'Viernes' in request.form['dias'] %}checked{% endif %}> Viernes</label>
+                    <label><input type="checkbox" name="dias" value="Sábado" {% if request.form['dias'] and 'Sábado' in request.form['dias'] %}checked{% endif %}> Sábado</label>
+                    <label><input type="checkbox" name="dias" value="Domingo" {% if request.form['dias'] and 'Domingo' in request.form['dias'] %}checked{% endif %}> Domingo</label>
+                </div>
+
+                <span class="error" id="error-dias-actividad">Debe seleccionar al menos un día.</span>
+            </div>
+            <div class="grupo-input">
+                <label for="hora-inicio">Hora de inicio</label>
+                <input id="hora-inicio-input" name="hora-inicio" type="time" required value="{{request.form['hora-inicio'] if request.form['hora-inicio'] else ''}}">
+            </div>
+            <div class="grupo-input">
+                <label for="hora-fin">Hora de fin</label>
+                <input id="hora-fin-input" name="hora-fin" type="time" required value="{{request.form['hora-fin'] if request.form['hora-fin'] else ''}}">
+            </div>
+            <span class="error" id="error-horario">La horario no es válido.</span>
+            <div>   
+                <label for="archivo">Archivo</label>
+                <input id="archivo-input" name="archivo" type="file" accept="image/*,video/*" multiple value="{{request.form['archivo'] if request.form['archivo'] else ''}}">
+                <span class="error" id="error-archivo-actividad">El archivo debe ser una imagen o un video. El tamaño máximo es de 500 MB.</span>
+            </div>
+            <div class="grupo-input">
+                <label for="url">URL</label>
+                <input id="url-input" name="url" type="url" value="{{request.form['url'] if request.form['url'] else ''}}">
+                <span class="error" id="error-url-actividad">La URL no es válida.</span>
+            </div>
+            <button type="submit" id="enviar">Agregar actividad</button>
+        </form>
+    </div>
     
-    <body>
-        <h1>Mis Actividades</h1>
-        
-        <div class="container">
-            <div class="contador">Total: <span id="total-actividades">0</span> actividades</div>
-            <div>Tipo | Nombre | Días | Hora inicio | Duración (min)</div>
-            <div id="lista-actividades"></div>
-        </div>
-        <h2>Agregar Actividad</h2>
-        <div class="container">
-            <form id="form-actividad" method="post" action="/actividades" enctype="multipart/form-data">
-                <div class="grupo-input">
-                    <label for="nombre-actividad">Nombre de la actividad</label>
-                    <input id="nombre-actividad" name="nombre-actividad" type="text" required>
-                    <span class="error" id="error-nombre-actividad">Debe ingresar un nombre (mínimo 3 caracteres).</span>
-                </div>
-                <div class="grupo-input">
-                    <label for="tipo-actividad">Tipo de actividad</label>
-                    <select id="tipo-actividad" name="tipo-actividad" required>
-                        <option value="">Seleccione un tipo</option>
-                        <option value="deporte">Deporte</option>
-                        <option value="arte">Arte</option>
-                        <option value="tecnología">Tecnología</option>
-                        <option value="social">Social</option>
-                        <option value="recreación">Recreación</option>
-                        <option value="otra">Otra</option>
-                    </select>
-                    <span class="error" id="error-tipo-actividad">Debe seleccionar un tipo.</span>
-                </div>
-                <div class="grupo-input">
-                    <label for="descripcion-actividad">Descripción</label>
-                    <textarea id="descripcion-actividad" name="descripcion-actividad" rows="4"></textarea>
-                    <span class="error" id="error-descripcion-actividad">Debe ingresar una descripción (opcional).</span>
-                </div>
-                <div class="grupo-input">
-                    <label for="dias"> Dias de la actividad</label>
-                    <div id="dias" class="checkbox-group">
-                        <label><input type="checkbox" name="dias" value="Lunes"> Lunes</label>
-                        <label><input type="checkbox" name="dias" value="Martes"> Martes</label>
-                        <label><input type="checkbox" name="dias" value="Miércoles"> Miércoles</label>
-                        <label><input type="checkbox" name="dias" value="Jueves"> Jueves</label>
-                        <label><input type="checkbox" name="dias" value="Viernes"> Viernes</label>
-                        <label><input type="checkbox" name="dias" value="Sábado"> Sábado</label>
-                        <label><input type="checkbox" name="dias" value="Domingo"> Domingo</label>
-                    </div>
-
-                    <span class="error" id="error-dias-actividad">Debe seleccionar al menos un día.</span>
-                </div>
-                <div class="grupo-input">
-                    <label for="hora-inicio">Hora de inicio</label>
-                    <input id="hora-inicio" name="hora-inicio" type="time" required>
-                </div>
-                <div class="grupo-input">
-                    <label for="hora-fin">Hora de fin</label>
-                    <input id="hora-fin" name="hora-fin" type="time" required>
-                </div>
-                <span class="error" id="error-horario">La horario no es válido.</span>
-                <div>   
-                    <label for="archivo">Archivo</label>
-                    <input id="archivo" name="archivo" type="file" accept="image/*,video/*">
-                    <span class="error" id="error-archivo-actividad">El archivo debe ser una imagen o un video.</span>
-                </div>
-                <div class="grupo-input">
-                    <label for="url">URL</label>
-                    <input id="url" name="url" type="url">
-                    <span class="error" id="error-url-actividad">La URL no es válida.</span>
-                </div>
-                <button type="submit" id="enviar" >Agregar actividad</button>
-            </form>
-        </div>
-        
-    </body>
-</html>
+</body>
 {% endblock %}

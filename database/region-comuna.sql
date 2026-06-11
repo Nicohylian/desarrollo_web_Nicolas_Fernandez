@@ -364,18 +364,18 @@ INSERT INTO comuna (region_id, id, nombre) VALUES (15, 10201, 'Arica');
 INSERT INTO comuna (region_id, id, nombre) VALUES (15, 10202, 'Camarones');
 
 INSERT INTO miembro
-(nombre, usuario, contrasena, email, telefono, rut, fecha_registro, comuna_id, tipo)
+(nombre, email, telefono, rut, fecha_registro, comuna_id, tipo)
 VALUES
-('Nicolás Fernández', 'nicolas.fernandez', 'Admin123', 'nicolas@example.com', '+56911111111', '21072420-6', NOW(), 130103, 'estudiante'),
-('Camila Soto', 'camila.soto', 'Camila123', 'camila@example.com', '+56922222222', '19543210-2', NOW(), 130225, 'profesor'),
-('Felipe Rojas', 'felipe.rojas', 'Felipe123', 'felipe@example.com', '+56933333333', '18222333-1', NOW(), 130209, 'estudiante'),
-('Valentina Díaz', 'valentina.diaz', 'Valentina1', 'valentina@example.com', '+56944444444', '20111222-5', NOW(), 130401, 'funcionario'),
-('Tomás Herrera', 'tomas.herrera', 'Tomas1234', 'tomas@example.com', '+56955555555', '17666555-8', NOW(), 130501, 'estudiante'),
-('Antonia Pérez', 'antonia.perez', 'Antonia12', 'antonia@example.com', '+56966666666', '20999888-0', NOW(), 130601, 'profesor'),
-('Diego Morales', 'diego.morales', 'Diego123', 'diego@example.com', '+56977777777', '18888777-4', NOW(), 130602, 'funcionario'),
-('Francisca León', 'francisca.leon', 'Fran12345', 'francisca@example.com', '+56988888888', '19999111-9', NOW(), 130603, 'estudiante'),
-('Matías Silva', 'matias.silva', 'Matias123', 'matias@example.com', '+56999999999', '17777444-3', NOW(), 130604, 'funcionario'),
-('Javiera Muñoz', 'javiera.munoz', 'Javiera12', 'javiera@example.com', '+56912345678', '21111999-7', NOW(), 130605, 'profesor');
+('Nicolás Fernández', 'nicolas@example.com', '+56911111111', '21072420-6', '2026-01-01 00:00:00', 130103, 'estudiante'),
+('Camila Soto',  'camila@example.com', '+56922222222', '19543210-2', '2026-01-05 00:00:00', 130225, 'profesor'),
+('Felipe Rojas',  'felipe@example.com', '+56933333333', '18222333-1', '2026-01-05 00:00:00', 130209, 'estudiante'),
+('Valentina Díaz', 'valentina@example.com', '+56944444444', '20111222-5', '2026-01-10 00:00:00', 130401, 'funcionario'),
+('Tomás Herrera',  'tomas@example.com', '+56955555555', '17666555-8', '2026-01-10 00:00:00', 130501, 'estudiante'),
+('Antonia Pérez',  'antonia@example.com', '+56966666666', '20999888-0', '2026-01-10 00:00:00', 130601, 'profesor'),
+('Diego Morales',  'diego@example.com', '+56977777777', '18888777-4', '2026-01-14 00:00:00', 130602, 'funcionario'),
+('Francisca León',  'francisca@example.com', '+56988888888', '19999111-9', '2026-01-15 00:00:00', 130603, 'estudiante'),
+('Matías Silva',  'matias@example.com', '+56999999999', '17777444-3', '2026-01-15 00:00:00', 130604, 'funcionario'),
+('Javiera Muñoz',  'javiera@example.com', '+56912345678', '21111999-7', '2026-01-20 00:00:00', 130605, 'profesor');
 
 INSERT INTO actividad 
 (id, miembro_id, dia, hora_inicio, duracion, tipo, nombre, descripcion, url)
