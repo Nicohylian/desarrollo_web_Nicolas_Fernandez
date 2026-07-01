@@ -1,0 +1,70 @@
+.container {
+    border: 1px solid var(--color-borde);
+    height: 50%;
+    margin: 1% auto;
+    padding: 2rem;
+    padding-top: .5rem;
+    background-color: #57a0ff;
+}
+.error {
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+}
+
+.error.visible {
+    display: block;
+}
+
+.link {
+    text-align: center;
+    margin-top: 1rem;
+    border: 1px solid #383535;
+    max-width: 350px;
+    height: 13%;
+    margin: 2% auto;
+    font: 100%/1.5 "Poppins", sans-serif;
+    font-size: large;
+    background-color: #ffffff;
+    font-style: normal;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.actividad-item { 
+    border: 1px solid #ccc; 
+    padding: 10px; 
+    margin: 8px 0; 
+    border-radius: 4px; 
+}
+.actividad-item .tipo { 
+    font-size: 0.8em; 
+    color: #666; 
+    text-transform: uppercase; 
+}
+.actividad-item .nombre { 
+    font-weight: bold; 
+}
+
+.integrante-item { 
+    border: 1px solid #ccc; 
+    padding: 10px; 
+    margin: 8px 0; 
+    border-radius: 4px; 
+}
+
+.head-link {
+    display: flex;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    gap: 1rem;
+}
+.highlight {
+    color: #ebf83a;   /* rojo, por ejemplo */
+    font-weight: bold;
+}

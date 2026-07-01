@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" th:href="@{/css/style.css}" />
+        <nav class="nav">
+            <dl class="head-link">
+                <dt><a href="http://localhost:5000/">Inicio</a></dt>
+                <dt><a href="http://localhost:5000/register">Registrar Miembro</a></dt>
+                <dt><a href="http://localhost:5000/actividades">Registrar actividades</a></dt>
+                <dt><a href="http://localhost:5000/grafica">Ver Gráfico</a></dt>
+                <dt><a href="http://localhost:5000/integrantes">Integrantes</a></dt>
+                <dt><a href="@{/buscador}">Buscar actividad</a></dt>
+            </dl>
+        </nav>
+    </head>
+    
+    <body>
+        <title >Buscar actividades</title>
+        <h1>Buscar actividades</h1>
+        <div class="container"> 
+            
+            <div class="grupo-input">
+                <label for="buscador">Buscador</label>
+                <input id="buscador-input" name="buscador" type="text" required>
+            </div>
+            
+            <div id="resultado-lista"></div>
+        </div>
+        <script th:src="@{/js/buscador.js}"></script>
+        <script th:src="@{/js/nota.js}"></script>
+    </body>
+
+</html>

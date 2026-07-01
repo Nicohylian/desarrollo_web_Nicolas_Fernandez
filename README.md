@@ -39,8 +39,22 @@ En [app.py](app.py)
 
 Se agregaron rutas para la obtencion de datos para las funciones async en el validador de js.
 
+## Tarea 4
+### Decisiones tomadas
+
+La aplicacion web sigue corriendo en flask, solo la vista de buscador de actividades esta en Spring Boot, por lo que se deben correr ambas aplicaciones a la vez para el correcto funcionamiento.
+
+La aplicacion de Spring Boot solo tiene la direccion "/buscador", el llamado a la lista o actualizar las notas se hace mediante a llamados de endpoints respectivos funcionando en flask, por lo que si se quiere ir de una pagina a otra, favor de usar los links de arriba.
+
+Solo puede haber una nota para una actividad, por lo que al agregar una nota a una actividad se actualiza la nota previa
+
+
+### Cambios relevantes
+- Ahora para correr la aplicacion de flask se debe hacer el comando `flask run` (dentro de un entorno con las librerias de requirements.txt) desde la carpeta [appflask](appflask).
+- los archivos para crear las tablas y los datos estan en la raiz del repo.
+
 
 
 ## Base de datos.
 
-Si se quiere usar la base de datos que se uso para probar la lista de miembros y graficos. correr primero los archivos [tarea2.sql](database/tarea2.sql), [tabla-comentario.sql](database/tabla-comentario.sql) y luego [region-comuna.sql](database/region-comuna.sql)
+Si se quiere usar la base de datos que se uso para probar la lista de miembros y graficos. correr primero los archivos [tarea2.sql](tarea2.sql), [tabla-comentario.sql](tabla-comentario.sql), [region-comuna.sql](region-comuna.sql), [tabla-nota.sql](tabla-nota.sql)

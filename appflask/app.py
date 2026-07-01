@@ -310,4 +310,4 @@ def get_usuario(rut):
     })
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
