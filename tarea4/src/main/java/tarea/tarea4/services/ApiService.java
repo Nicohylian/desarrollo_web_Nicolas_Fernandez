@@ -1,8 +1,11 @@
 package tarea.tarea4.services;
 
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Map;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Optional;
 
 import tarea.tarea4.models.ActividadRepository;
@@ -13,6 +16,8 @@ import tarea.tarea4.models.Comuna;
 import tarea.tarea4.models.Miembro;
 import tarea.tarea4.models.Nota;
 import tarea.tarea4.models.FinalActividad;
+import tarea.tarea4.models.Foto;
+import tarea.tarea4.models.FotoRepository;
 import tarea.tarea4.models.Actividad;
 
 @Service
@@ -21,15 +26,19 @@ public class ApiService {
     private final ComunaRepository comunaRepository;
     private final MiembroRepository miembroRepository;
     private final NotaRepository notaRepository;
+    private final FotoRepository fotoRepository;
+    
     
     public ApiService(ActividadRepository actividadRepository, 
-        ComunaRepository comunaRepository, 
-        MiembroRepository miembroRepository,
-        NotaRepository notaRepository){
+                    ComunaRepository comunaRepository, 
+                    MiembroRepository miembroRepository,
+                    NotaRepository notaRepository,
+                    FotoRepository fotoRepository){
         this.actividadRepository = actividadRepository;
         this.comunaRepository = comunaRepository;
         this.miembroRepository = miembroRepository;
         this.notaRepository = notaRepository;
+        this.fotoRepository = fotoRepository;
     }
 
     public List<FinalActividad> getActividades(String subString){
@@ -84,4 +93,25 @@ public class ApiService {
         }
 
     }
+
+    public Map<String, Integer> getFotosData() {
+        Map<String, Integer> fotosData = new HashMap();
+        List<Foto> fotos = fotoRepository.findAll();
+        Integer validas = 0;
+        Integer eliminadas = 0;
+        for(Foto foto : fotos){
+            if(foto.getEliminada() == 0){
+                validas++;
+            } else {
+                eliminadas++;
+            }  
+        }
+        Integer total = validas + eliminadas;
+        fotosData.put("validas", validas);
+        fotosData.put("eliminadas", eliminadas);
+        fotosData.put("total", total);
+        return fotosData;
+    }
+
+    
 }

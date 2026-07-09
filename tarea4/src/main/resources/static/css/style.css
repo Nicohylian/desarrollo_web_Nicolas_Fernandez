@@ -1,7 +1,7 @@
 .container {
     border: 1px solid var(--color-borde);
-    height: 50%;
-    margin: 1% auto;
+    width: 90%;
+    margin: 2% auto;
     padding: 2rem;
     padding-top: .5rem;
     background-color: #57a0ff;
@@ -67,4 +67,113 @@
 .highlight {
     color: #ebf83a;   /* rojo, por ejemplo */
     font-weight: bold;
+}
+.foto-container {
+    width: 300px;
+    height: 350px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px;
+    background-color: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.foto {
+    width: 250px;
+    height: 220px;
+
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.foto-info {
+    width: 100%;
+    margin-top: 10px;
+
+    overflow: hidden;
+    text-align: center;
+}
+
+.foto-info p {
+    margin: 5px;
+    font-size: 14px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.eliminar-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+
+    border: none;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+.galeria-fotos {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+
+    gap: 20px;
+
+    padding: 20px;
+    justify-content: center;
+}
+
+.log-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 180px;
+    align-items: center;
+
+    padding: 15px 20px;
+
+    background-color: #ffffff;
+    border-radius: 10px;
+
+    border: 1px solid #ddd;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.log-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+
+
+/* ID del log */
+.log-id {
+    font-weight: bold;
+    color: #555;
+    text-align: center;
+}
+
+
+/* Mensaje */
+.log-mensaje {
+    padding: 0 20px;
+
+    color: #222;
+
+    overflow-wrap: break-word;
+}
+
+
+/* Fecha */
+.log-fecha {
+    text-align: right;
+
+    color: #777;
+    font-size: 0.9rem;
 }

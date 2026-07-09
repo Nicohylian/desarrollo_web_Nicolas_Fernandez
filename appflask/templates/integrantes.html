@@ -1,53 +1,49 @@
-<!doctype html>
 {% extends "base.html" %}
 
+
+{% block head %}
+<title>Integrantes</title>
+<div data-integrantes='{{ integrantes | tojson }}' id="data-integrantes"></div>
+{% endblock %}
+
 {% block content %}
-<html>
-    <head>
-        <title>Integrantes</title>
-        <div data-integrantes='{{ integrantes | tojson }}' id="data-integrantes"></div>
-    </head>
-    <body>
-        <h1>Integrantes</h1>
-        <div class="container">
-
-            <form id="filtro-integrantes" method="post" action="{{ url_for('integrantes') }}" enctype="multipart/form-data">
-                <input type="hidden" id="page-input" name="page" value="{{ page }}">
-                <div class="grupo-input">
-                    <label for="filtro">Filtrar por tipo:</label>
-                    <select id="filtro" name="filtro">
-                        <option value=""
-                        {% if filtro == "" %}selected{% endif %}>Todos</option>
-                        <option value="estudiante" {% if filtro == "estudiante" %}selected{% endif %}>Estudiante</option>
-                        <option value="profesor" {% if filtro == "profesor" %}selected{% endif %}>Profesor</option>
-                        <option value="funcionario" {% if filtro == "funcionario" %}selected{% endif %}>Funcionario</option>
-                    </select>
-                </div>
-                <div class="ordenar">
-                    <label for="orden">Ordenar por:</label>
-                    <select id="orden" name="orden">
-                        <option value="id DESC"
-                        {% if orden == "id DESC" %}selected{% endif %}>Sin orden</option>
-                        <option value="nombre ASC" {% if orden == "nombre ASC" %}selected{% endif %}>Nombre (A-Z)</option>
-                        <option value="nombre DESC" {% if orden == "nombre DESC" %}selected{% endif %}>Nombre (Z-A)</option>
-                        <option value="telefono ASC" {% if orden == "telefono ASC" %}selected{% endif %}>Contacto</option>
-                        <option value="rut ASC" {% if orden == "rut ASC" %}selected{% endif %}>Rut</option>
-                    </select>
-                </div>
-                <button type="submit" id="aplicar-filtro" onclick="filtrarIntegrantes()">
-                    Aplicar Filtro
-                </button>
-            </form>
-            <div id="lista-integrantes"></div>
-            <button type="button" id="prev" onclick="cambiarPagina(-1)">
-                prev
-            </button>
-            <span id="pagina-actual"> {{ page }} </span>
-            <button type="button" id="next" onclick="cambiarPagina(1)">
-                next
-            </button>
+  
+<h1>Integrantes</h1>
+<div class="container">
+    <form id="filtro-integrantes" method="post" action="{{ url_for('integrantes') }}" enctype="multipart/form-data">
+        <input type="hidden" id="page-input" name="page" value="{{ page }}">
+        <div class="grupo-input">
+            <label for="filtro">Filtrar por tipo:</label>
+            <select id="filtro" name="filtro">
+                <option value=""
+                {% if filtro == "" %}selected{% endif %}>Todos</option>
+                <option value="estudiante" {% if filtro == "estudiante" %}selected{% endif %}>Estudiante</option>
+                <option value="profesor" {% if filtro == "profesor" %}selected{% endif %}>Profesor</option>
+                <option value="funcionario" {% if filtro == "funcionario" %}selected{% endif %}>Funcionario</option>
+            </select>
         </div>
-
-    </body>
-</html>
+        <div class="ordenar">
+            <label for="orden">Ordenar por:</label>
+            <select id="orden" name="orden">
+                <option value="id DESC"
+                {% if orden == "id DESC" %}selected{% endif %}>Sin orden</option>
+                <option value="nombre ASC" {% if orden == "nombre ASC" %}selected{% endif %}>Nombre (A-Z)</option>
+                <option value="nombre DESC" {% if orden == "nombre DESC" %}selected{% endif %}>Nombre (Z-A)</option>
+                <option value="telefono ASC" {% if orden == "telefono ASC" %}selected{% endif %}>Contacto</option>
+                <option value="rut ASC" {% if orden == "rut ASC" %}selected{% endif %}>Rut</option>
+            </select>
+        </div>
+        <button type="submit" id="aplicar-filtro" onclick="filtrarIntegrantes()">
+            Aplicar Filtro
+        </button>
+    </form>
+    <div id="lista-integrantes"></div>
+    <button type="button" id="prev" onclick="cambiarPagina(-1)">
+        prev
+    </button>
+    <span id="pagina-actual"> {{ page }} </span>
+    <button type="button" id="next" onclick="cambiarPagina(1)">
+        next
+    </button>
+</div>
 {% endblock %}

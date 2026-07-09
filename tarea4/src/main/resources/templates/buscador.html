@@ -1,21 +1,10 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"> 
     <head>
-        <meta charset="utf-8" />
-        <link rel="stylesheet" th:href="@{/css/style.css}" />
-        <nav class="nav">
-            <dl class="head-link">
-                <dt><a href="http://localhost:5000/">Inicio</a></dt>
-                <dt><a href="http://localhost:5000/register">Registrar Miembro</a></dt>
-                <dt><a href="http://localhost:5000/actividades">Registrar actividades</a></dt>
-                <dt><a href="http://localhost:5000/grafica">Ver Gráfico</a></dt>
-                <dt><a href="http://localhost:5000/integrantes">Integrantes</a></dt>
-                <dt><a href="@{/buscador}">Buscar actividad</a></dt>
-            </dl>
-        </nav>
+        <th:block th:replace="~{fragments/base :: head}"></th:block>
     </head>
-    
     <body>
+        <div th:replace="~{fragments/base :: navbar}"></div>
         <title >Buscar actividades</title>
         <h1>Buscar actividades</h1>
         <div class="container"> 

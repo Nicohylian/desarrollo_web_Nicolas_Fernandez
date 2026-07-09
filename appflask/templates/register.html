@@ -1,65 +1,62 @@
-<!DOCTYPE html>
 {% extends "base.html" %}
 
+{% block head %}
+    <title>Registrar Miembro</title>
+{% endblock %}
+
 {% block content %}
-<html>  
-    
-    <body>
-        <title>Registrar Miembro</title>
-        <h1>Registrar Miembro</h1>
-        <div class="formulario">
-            <div>{{error}}</div>
-            <form id="registro-form" action="{{ url_for('register') }}" method="post">
-                <div id="nombre" class="grupo-input">
-                    <label for="nombre">Nombre</label>
-                    <input id="nombre-input" name="nombre" type="text" minlength="4" required value="{{request.form.nombre if request.form.nombre else ''}}">
-                    <span class="error" id="error-nombre">El nombre debe tener al menos 4 caracteres.</span>
-                </div>
-                <div id="apellido" class="grupo-input">
-                    <label for="apellido">Apellido</label>
-                    <input id="apellido-input" name="apellido" type="text" minlength="4" required value="{{request.form.apellido if request.form.apellido else ''}}">
-                    <span class="error" id="error-apellido">El apellido debe tener al menos 4 caracteres.</span>
-                </div>
-                <div id="rut" class="grupo-input">
-                    <label for="rut">RUT</label>
-                    <input id="rut-input" name="rut" type="text" required value="{{request.form.rut if request.form.rut else ''}}">
-                    <span class="error" id="error-rut">El RUT debe tener el formato 12345678-9.</span>
-                </div>
-                <div id="mail" class="grupo-input">
-                    <label for="email">Email</label>
-                    <input id="email-input" name="email" type="email" required value="{{request.form.email if request.form.email else ''}}">
-                    <span class="error" id="error-email">El email no es válido.</span>
-                </div>
-                <div id="tipo" class="grupo-input">
-                    <label for="tipo">Tipo de usuario</label>
-                    <select id="tipo-input" name="tipo" required value="{{request.form.tipo if request.form.tipo else ''}}">
-                        <option value="seleccione">Seleccione un tipo de usuario</option>
-                        <option value="estudiante">Estudiante</option>
-                        <option value="profesor">Profesor</option>
-                        <option value="funcionario">Funcionario</option>
-                    </select>
-                    <span class="error" id="error-tipo">Debe seleccionar un tipo de usuario.</span>
-                </div>
-                <div id="contacto" class="grupo-input">
-                    <label for="contacto">Contacto</label>
-                    <input id="contacto-input" name="contacto" type="text" required value="{{request.form.contacto if request.form.contacto else ''}}">
-                    <span class="error" id="error-contacto">El contacto no es válido, favor seguir el formato +56912345678.</span>
-                </div>
-                <div id="comuna" class="grupo-input">
-                    <label for="comuna">Comuna</label>
-                    <select id="comuna-input" name="comuna" required>
-                        <option value="{{ request.form.comuna if request.form.comuna else 'seleccione' }}">Seleccione una comuna</option>
-                    </select>
-                    <span class="error" id="error-comuna">Debe seleccionar una comuna válida.</span>
-                </div>
-                <div class="botones">
-                    <button type="submit" id="envio" onclick="return validarRegistroForm()">
-                        Registrar miembro
-                    </button>
-                </div>
-            </form>
+<h1>Registrar Miembro</h1>
+<div class="formulario">
+    <div>{{error}}</div>
+    <form id="registro-form" action="{{ url_for('register') }}" method="post">
+        <div id="nombre" class="grupo-input">
+            <label for="nombre">Nombre</label>
+            <input id="nombre-input" name="nombre" type="text" minlength="4" required value="{{request.form.nombre if request.form.nombre else ''}}">
+            <span class="error" id="error-nombre">El nombre debe tener al menos 4 caracteres.</span>
         </div>
-        <script type="module" src="{{ url_for('static', filename='js/validador.js') }}"></script>
-    </body>
-</html>
+        <div id="apellido" class="grupo-input">
+            <label for="apellido">Apellido</label>
+            <input id="apellido-input" name="apellido" type="text" minlength="4" required value="{{request.form.apellido if request.form.apellido else ''}}">
+            <span class="error" id="error-apellido">El apellido debe tener al menos 4 caracteres.</span>
+        </div>
+        <div id="rut" class="grupo-input">
+            <label for="rut">RUT</label>
+            <input id="rut-input" name="rut" type="text" required value="{{request.form.rut if request.form.rut else ''}}">
+            <span class="error" id="error-rut">El RUT debe tener el formato 12345678-9.</span>
+        </div>
+        <div id="mail" class="grupo-input">
+            <label for="email">Email</label>
+            <input id="email-input" name="email" type="email" required value="{{request.form.email if request.form.email else ''}}">
+            <span class="error" id="error-email">El email no es válido.</span>
+        </div>
+        <div id="tipo" class="grupo-input">
+            <label for="tipo">Tipo de usuario</label>
+            <select id="tipo-input" name="tipo" required value="{{request.form.tipo if request.form.tipo else ''}}">
+                <option value="seleccione">Seleccione un tipo de usuario</option>
+                <option value="estudiante">Estudiante</option>
+                <option value="profesor">Profesor</option>
+                <option value="funcionario">Funcionario</option>
+            </select>
+            <span class="error" id="error-tipo">Debe seleccionar un tipo de usuario.</span>
+        </div>
+        <div id="contacto" class="grupo-input">
+            <label for="contacto">Contacto</label>
+            <input id="contacto-input" name="contacto" type="text" required value="{{request.form.contacto if request.form.contacto else ''}}">
+            <span class="error" id="error-contacto">El contacto no es válido, favor seguir el formato +56912345678.</span>
+        </div>
+        <div id="comuna" class="grupo-input">
+            <label for="comuna">Comuna</label>
+            <select id="comuna-input" name="comuna" required>
+                <option value="{{ request.form.comuna if request.form.comuna else 'seleccione' }}">Seleccione una comuna</option>
+            </select>
+            <span class="error" id="error-comuna">Debe seleccionar una comuna válida.</span>
+        </div>
+        <div class="botones">
+            <button type="submit" id="envio" onclick="return validarRegistroForm()">
+                Registrar miembro
+            </button>
+        </div>
+    </form>
+</div>
+<script type="module" src="{{ url_for('static', filename='js/validador.js') }}"></script>
 {% endblock %}

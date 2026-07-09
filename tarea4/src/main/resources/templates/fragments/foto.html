@@ -1,0 +1,19 @@
+
+<div th:fragment="foto(foto)">
+    <div class="foto-container" th:id="'foto-' + ${foto['id']}">
+        <img th:src="@{'/uploads/' + ${foto['url']}}" alt="Foto" class="foto" />
+        <div class="foto-info">
+            <p th:text="${foto['fechaRegistro']}"></p>
+            <p th:text="${foto['comuna']}"></p>
+            <p th:text="${foto['email']}"></p>
+            <p name="eliminada" th:text="'eliminada: ' + ${foto['eliminada']}"></p>
+        </div>
+        <button 
+         th:if="${foto['eliminada'] == 'No'}"
+         th:data-id="${foto['id']}"
+         class="eliminar-btn">
+         Eliminar
+        </button>
+    </div>
+    
+</div>

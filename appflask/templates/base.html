@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <head>
     <meta charset="utf-8">
-    {% block css %}{% endblock %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    
+    <div class="error">{{error}}</div>
+    <script type="module" src="{{ url_for('static', filename='js/validador.js') }}"></script>
+    {% block head %}
+    {% endblock %}
+</head>
+<body>
     <nav class="nav">
         <dl class="head-link">
             <dt><a href="{{ url_for('index') }}">Inicio</a></dt>
@@ -11,11 +17,15 @@
             <dt><a href="{{ url_for('grafica') }}">Ver Gráfico</a></dt>
             <dt><a href="{{ url_for('integrantes') }}">Integrantes</a></dt>
             <dt><a href="http://localhost:8080/buscador">Buscar actividad</a></dt>
+            <dt><a href="http://localhost:8080/estadistica-fotos">Estadística fotos</a></dt>
+            <dt><a href="http://localhost:8080/admin-fotos/">Administrar fotos</a></dt>
+            <dt><a href="http://localhost:8080/mensajes-log/">Auditoría mensajes</a></dt>
+            <dt><a href="http://localhost:8080/sign-in">Registrar Usuario</a></dt>
+            <dt><a href="http://localhost:8080/login">Iniciar sesión</a></dt>
+            <dt><a href="http://localhost:8080/logout">Cerrar sesión</a></dt>
         </dl>
     </nav>
-    <div class="error">{{error}}</div>
-    <script type="module" src="{{ url_for('static', filename='js/validador.js') }}"></script>
-</head>
 
-{% block content %}
-{% endblock %}
+    {% block content %}
+    {% endblock %}
+</body>

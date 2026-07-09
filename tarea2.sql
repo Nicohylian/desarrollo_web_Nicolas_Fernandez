@@ -27,6 +27,16 @@ CREATE TABLE IF NOT EXISTS `tarea2`.`region` (
   PRIMARY KEY (`id`))
 ENGINE = InnoDB;
 
+-- -----------------------------------------------------
+-- Table `tarea2`.`user`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `tarea2`.`user` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(45) NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  `role` ENUM('ADMIN', 'USER') NOT NULL,
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB;
 
 -- -----------------------------------------------------
 -- Table `tarea2`.`comuna`
@@ -106,6 +116,47 @@ CREATE TABLE IF NOT EXISTS `tarea2`.`foto` (
     ON DELETE NO ACTION
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `tarea2`.`comentario` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `nombre` VARCHAR(80) NOT NULL,
+  `texto` VARCHAR(300) NOT NULL,
+  `fecha` TIMESTAMP NOT NULL,
+  `actividad_id` INT NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `fk_comentario_actividad1_idx` (`actividad_id` ASC),
+  CONSTRAINT `fk_comentario_actividad1`
+    FOREIGN KEY (`actividad_id`)
+    REFERENCES `tarea2`.`actividad` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `tarea2`.`nota` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `actividad_id` INT NOT NULL,
+  `nota` INT NOT NULL,
+  PRIMARY KEY (`id`),
+  INDEX `fk_nota_actividad1_idx` (`actividad_id` ASC),
+  CONSTRAINT `fk_nota_actividad1`
+    FOREIGN KEY (`actividad_id`)
+    REFERENCES `tarea2`.`actividad` (`id`)
+    ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+alter table foto add column eliminada TINYINT(1) not null default 0;
+
+CREATE TABLE log (
+    id                  int8           auto_increment,
+    fecha               datetime       not null DEFAULT CURRENT_TIMESTAMP,
+    mensaje             varchar(300)    not null,
+    primary key(id)
+) 
+ENGINE = INNODB
+DEFAULT CHARACTER SET = utf8
+COLLATE = utf8_bin;
+
 
 
 SET SQL_MODE=@OLD_SQL_MODE;

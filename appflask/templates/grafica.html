@@ -1,32 +1,28 @@
-<!doctype html>
 {% extends "base.html" %}
 
-{% block content %}
-<html>
-    <head>
-        <title>Gráfico de Actividades</title>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highcharts/12.2.0/highcharts.min.js"></script>
-        <div total-usuarios="{{ total_usuarios }}" total-alumnos="{{ total_alumnos }}" total-profesores="{{ total_profesores }}" total-funcionarios="{{ total_funcionarios }}" id="data-usuarios"></div>
-    </head>
-    <body>
-        <div class="container">
-            <h1>Gráfico de miembros</h1>
-        
-            <div>Usuarios totales: <span id="total-usuarios"></span> Alumnos:  <span id="total-alumnos"></span> Profesores: <span id="total-profesores"></span> Funcionarios: <span id="total-funcionarios"></span></div>
-            <button type="button" onclick="renderUsersChart()">mostrar gráfico</button>
-            <div id="container-miembros" style="width: 100%; height: 400px;"></div>
-        </div>
-        <div class="container">
-            <h1>Gráfico de actividades</h1>
-            <button type="button" onclick="renderActivitiesChart()">mostrar gráfico</button>
-            <div id="container-actividades" style="width: 100%; height: 400px;"></div>
-        </div>
-        <div class="container">
-            <h1>Gráfico de actividades por comuna</h1>
-            <button type="button" onclick="renderComunasCharts()">mostrar gráfico</button>
-            <div id="container-comunas" style="width: 100%; height: 400px;"></div>
-        </div>
-    </body>
+{% block head %}
+    <title>Gráfico de Actividades</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highcharts/12.2.0/highcharts.min.js"></script>
+    <div total-usuarios="{{ total_usuarios }}" total-alumnos="{{ total_alumnos }}" total-profesores="{{ total_profesores }}" total-funcionarios="{{ total_funcionarios }}" id="data-usuarios"></div>
+{% endblock %}
 
-</html>
+{% block content %}
+
+<div class="container">
+    <h1>Gráfico de miembros</h1>
+
+    <div>Usuarios totales: <span id="total-usuarios"></span> Alumnos:  <span id="total-alumnos"></span> Profesores: <span id="total-profesores"></span> Funcionarios: <span id="total-funcionarios"></span></div>
+    <button type="button" onclick="renderUsersChart()">mostrar gráfico</button>
+    <div id="container-miembros" style="width: 100%; height: 400px;"></div>
+</div>
+<div class="container">
+    <h1>Gráfico de actividades</h1>
+    <button type="button" onclick="renderActivitiesChart()">mostrar gráfico</button>
+    <div id="container-actividades" style="width: 100%; height: 400px;"></div>
+</div>
+<div class="container">
+    <h1>Gráfico de actividades por comuna</h1>
+    <button type="button" onclick="renderComunasCharts()">mostrar gráfico</button>
+    <div id="container-comunas" style="width: 100%; height: 400px;"></div>
+</div>
 {% endblock %}

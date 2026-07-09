@@ -53,8 +53,22 @@ Solo puede haber una nota para una actividad, por lo que al agregar una nota a u
 - Ahora para correr la aplicacion de flask se debe hacer el comando `flask run` (dentro de un entorno con las librerias de requirements.txt) desde la carpeta [appflask](appflask).
 - los archivos para crear las tablas y los datos estan en la raiz del repo.
 
+## Tarea 5 (Examen)
+### Deciciones tomadas
+Como en la tarea anterior solo se agrego las nuevas urls a la app de Spring Boot, asi que si se intenta http://localhost:5000/estadistica-fotos fallara la vista, eso se podria arreglar simplemente agregando las rutas a la app de flask y agregar las rutas que hay en flask a un controlador de java para algun caso contrario.
 
+Se puede agregar otros usuarios, pero estos usuarios no tendran acceso a las vistas de /admin-fotos y /mensajes-log, al menos que se modifique la base de datos.
+
+Las fotos se ordenan en base a su id, puesto que los miembros se pueden agregar de manera aparte a una actividad un miembro podria agregar actividades mucho despues de su creacion. De todas manera al crear una foto para las actividades se van creando sus id de manera incremental, por lo que tecnicamente el id mas alto es la foto mas reciente (salvo el caso que se inyecten fotos a la base de datos de manera externa).
+
+Se agregaron controladores y servicios unico para las vistas /admin-fotos, /mensajes-log, /sign-in (esta vista es para crear los usuarios) y /error esta ultima es solo para cuando ocurre un error interno de Spring Boot.
+
+### Cambios relevantes.
+
+- Se cambio la posicion de uploads para que pueda ser accedido por flask y Spring Boot.
 
 ## Base de datos.
 
-Si se quiere usar la base de datos que se uso para probar la lista de miembros y graficos. correr primero los archivos [tarea2.sql](tarea2.sql), [tabla-comentario.sql](tabla-comentario.sql), [region-comuna.sql](region-comuna.sql), [tabla-nota.sql](tabla-nota.sql)
+Estan los archivos para crear las tablas y los datos usados para las pruebas en los archivos [tarea2.sql](tarea2.sql) y [region-comuna.sql](region-comuna.sql), para usarla simplemente se corren en orden.
+
+Si se va a usar una base de datos propias, favor de cambiar el role (o agregar) de cc5002 a 1 y el de auditor a 2

@@ -1,0 +1,25 @@
+
+<div th:fragment="head">
+    <meta charset="utf-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    
+</div>
+
+<div th:fragment="navbar">
+    <nav class="nav">
+        <dl class="head-link">
+            <dt><a href="http://localhost:5000/">Inicio</a></dt>
+            <dt><a href="http://localhost:5000/register">Registrar Miembro</a></dt>
+            <dt><a href="http://localhost:5000/actividades">Registrar actividades</a></dt>
+            <dt><a href="http://localhost:5000/grafica">Ver Gráfico</a></dt>
+            <dt><a href="http://localhost:5000/integrantes">Integrantes</a></dt>
+            <dt><a th:href="@{/buscador}">Buscar actividad</a></dt>
+            <dt><a th:href="@{/estadistica-fotos}">Estadística fotos</a></dt>
+            <dt><a th:href="@{/admin-fotos/}">Administrar fotos</a></dt>
+            <dt><a th:href="@{/mensajes-log/}">Auditoría mensajes</a></dt>
+            <dt><a th:href="@{/sign-in}">Registrar Usuario</a></dt>
+            <dt><a th:href="@{/login}">Iniciar sesión</a></dt>
+            <dt><a th:href="@{/logout}">Cerrar sesión</a></dt>
+        </dl>
+    </nav>
+</div>

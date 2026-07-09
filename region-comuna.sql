@@ -405,3 +405,7 @@ VALUES
 ("83bb75e2beee3404675300beedba656606d40f94a4d5dad6f911c893715e829c.jpg", "astronomia.jpg", 9),
 ("83bb75e2beee3404675300beedba656606d40f94a4d5dad6f911c893715e829c.jpg", "astronomia.jpg", 10),
 ("5bceb44a6f0b56fa7d09c844132cf61582a82214fcaaf97507ab8c1470a4d747.jpg", "videojuegos.jpg", 11);
+
+INSERT INTO user (username, password, role) VALUES
+('cc5002', '$2a$10$F4E//OjhfgN1spv/cR7f6uO00TVjFZNs92DcovpTiND6Q7chBU.VO', 1),
+('auditor', '$2a$10$eQpcjwOERR2UfEe8/IHnV.Tq9BG6P9ep.7fcVxcFrbddy0yLu.y0C', 2);

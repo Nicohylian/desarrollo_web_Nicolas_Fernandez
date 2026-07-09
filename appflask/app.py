@@ -1,4 +1,4 @@
-from flask import jsonify, redirect, render_template, Flask, request, session
+from flask import jsonify, redirect, render_template, Flask, request, send_from_directory, session
 from database import db
 from utils.validator import validar_registro, validar_actividad, validar_img, sanitizar_input
 import datetime
@@ -7,7 +7,8 @@ import hashlib
 from werkzeug.utils import secure_filename
 import filetype
 
-UPLOAD_FOLDER = 'static/uploads'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(BASE_DIR, "..", "uploads")
 
 app = Flask(__name__)
 
@@ -114,8 +115,9 @@ def actividades():
                 _extension = kind.extension
                 img_filename = f"{_filename}.{_extension}"
 
+                img_path = os.path.join(app.config["UPLOAD_FOLDER"], img_filename)
                 # 2. save img as a file
-                archivo.save(os.path.join(app.config["UPLOAD_FOLDER"], img_filename))
+                archivo.save(img_path)
 
                 db.create_foto(img_filename, archivo.filename, id)
 
@@ -308,6 +310,10 @@ def get_usuario(rut):
         "tipo": usuario[7],
         "fecha_registro": usuario[5].strftime("%Y-%m-%d %H:%M:%S") if usuario[5] else None
     })
+
+@app.route('/uploads/<path:filename>')
+def uploaded_file(filename):
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 if __name__ == '__main__':
     app.run()

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"> 
+    <head>
+        <th:block th:replace="~{fragments/base :: head}"></th:block>
+        <script th:src="@{/js/admin.js}"></script>
+        <script th:src="@{/js/pagina.js}"></script>
+    </head>
+    <body>
+        <div th:replace="~{fragments/base :: navbar}"></div>
+        
+        <title>Administrar fotos</title>
+        <h1>Administrar fotos</h1>
+        <div class="container">
+            <div class="galeria-fotos">
+                <div th:each="foto: ${data}">
+                    <div th:replace="~{fragments/foto :: foto(${foto})}"></div>
+                </div>
+            </div>
+            <button type="button" id="prev" onclick="cambiarPagina(-1)">
+                prev
+            </button>
+            <span id="pagina-actual" th:text="${page}" ></span>
+            <button type="button" id="next" onclick="cambiarPagina(1)">
+                next
+            </button>
+        </div>
+    </body>
+
+</html>

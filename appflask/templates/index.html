@@ -6,6 +6,12 @@
         <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     </head>
     <body>
+        <dl>
+            <dt><a href="http://localhost:8080/sign-in">Registrar Usuario</a></dt>
+            <dt><a href="http://localhost:8080/login">Iniciar sesión</a></dt>
+            <dt><a href="http://localhost:8080/logout">Cerrar sesión</a></dt>
+        </dl>
+        
         <h1>Actividades DCC</h1>
         <div class="container">
         <p>Bienvenido a la pagina de actividades DCC, aqui podras encontrar las actividades que se han creado, ademas de crear tus propias actividades y ver las actividades que has creado.</p>
@@ -15,6 +21,9 @@
             <div class="link"><a href="{{ url_for('grafica') }}">ver grafico</a></div>
             <div class="link"><a href="{{ url_for('integrantes') }}">integrantes</a></div>
             <div class="link"><a href="http://localhost:8080/buscador">Buscar actividad</a></div>
+            <div class="link"><a href="http://localhost:8080/estadistica-fotos">Estadística fotos</a></div>
+            <div class="link"><a href="http://localhost:8080/admin-fotos/">Administrar fotos</a></div>
+            <div class="link"><a href="http://localhost:8080/mensajes-log/">Auditoría mensajes</a></div>
         </nav>
         </div>
     </body>
