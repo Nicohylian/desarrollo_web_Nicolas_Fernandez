@@ -1,6 +1,5 @@
 package tarea.tarea4.services;
 
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Map;
@@ -95,7 +94,7 @@ public class ApiService {
     }
 
     public Map<String, Integer> getFotosData() {
-        Map<String, Integer> fotosData = new HashMap();
+        Map<String, Integer> fotosData = new HashMap<>();
         List<Foto> fotos = fotoRepository.findAll();
         Integer validas = 0;
         Integer eliminadas = 0;
